@@ -1,0 +1,6 @@
+PetitPlanetFpsUnlocker.ini
+*.pfx
+*.user
+pp-fps-backup/
+bin/
+obj/
