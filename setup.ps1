@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $TaskName = 'PetitPlanetFPSUnlocker'
 $dir = $PSScriptRoot
 $exe = Join-Path $dir 'PetitPlanetFPS.exe'
@@ -29,7 +29,7 @@ $sc = $ws.CreateShortcut($lnk)
 $sc.TargetPath = Join-Path $env:WINDIR 'System32\schtasks.exe'
 $sc.Arguments = '/run /tn "' + $TaskName + '"'
 $sc.WorkingDirectory = $dir
-$sc.IconLocation = $exe
+$sc.IconLocation = $exe + ',0'
 $sc.WindowStyle = 7
 $sc.Description = 'Petit Planet FPS Unlocker'
 $sc.Save()

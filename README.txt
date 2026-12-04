@@ -1,4 +1,4 @@
-Petit Planet FPS Unlocker v1.0.0
+﻿Petit Planet FPS Unlocker v1.0.0
 ================================
 
 【文件】
@@ -12,7 +12,7 @@ Petit Planet FPS Unlocker v1.0.0
      - 注册计划任务 PetitPlanetFPSUnlocker（最高权限）
      - 在桌面创建「Petit Planet FPS」快捷方式
      - 这一步会提权一次（你的 UAC 设置下不弹框）
-  2. 以后双击桌面「Petit Planet FPS」即可启动。
+  2. 以后双击桌面「Petit Planet FPS」即可启动（工具直接缩到托盘，无窗口闪烁）。
 
 【启动原理】
   桌面快捷方式 = schtasks.exe /run /tn "PetitPlanetFPSUnlocker"
