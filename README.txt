@@ -1,4 +1,4 @@
-Petit Planet FPS Unlocker 使用方法
+﻿Petit Planet FPS Unlocker 使用方法
 ==================================
 
 1. 双击桌面「Petit Planet FPS」启动。
