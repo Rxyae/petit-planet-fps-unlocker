@@ -1,16 +1,20 @@
-﻿Petit Planet FPS Unlocker 使用方法
-==================================
+﻿Petit Planet FPS Unlocker - How to use
+======================================
 
-1. 双击桌面「Petit Planet FPS」启动。
-   （没有快捷方式时，双击本目录里的 初始化.cmd 生成）
+1. Double-click the "Petit Planet FPS" shortcut on your desktop to start.
+   (If there's no shortcut, double-click 初始化.cmd in this folder to create it.)
 
-2. 工具会自动检测游戏的安装位置并启动游戏，不需要手动填路径。
+2. The tool automatically detects where the game is installed and launches it;
+   no need to enter the path manually.
 
-3. 双击托盘里的星布谷地图标打开窗口，拖动滑条调整帧率上限，立刻生效。
+3. Double-click the Petit Planet icon in the system tray to open the window,
+   then drag the slider to adjust the frame rate cap. Changes take effect immediately.
 
-4. 关闭窗口会收进托盘继续生效；右键托盘图标可以退出。
-   游戏退出时工具会自动退出。
+4. Closing the window sends it to the tray, where it keeps working;
+   right-click the tray icon to exit. The tool exits automatically when the game exits.
 
-5. 窗口「选项 → 设置」里可以修改游戏路径、是否自动启动游戏、是否收进托盘。
+5. In the window, Options > Settings lets you change the game path,
+   whether to launch the game automatically, and whether to minimize to the tray.
 
-6. 游戏更新后如果提示偏移失效，等新版本更新即可。
+6. If you see an "offset invalid" message after a game update,
+   wait for a new version of this tool.
