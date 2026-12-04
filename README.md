@@ -7,21 +7,19 @@
 到 [Releases](../../releases/latest) 下载 `PetitPlanetFPS-v1.0.0.zip`：
 
 ```
-PetitPlanetFPS.exe        主程序（自签名，本机有效）
-创建桌面快捷方式.cmd       生成桌面快捷方式
-create-shortcut.ps1       快捷方式脚本
-launch.vbs                静默启动器（走计划任务，无 SmartScreen / 无黑框）
-install-task.ps1          首次自动注册计划任务
-README.txt                说明
+PetitPlanetFPS.exe   主程序（自签名，本机有效）
+初始化.cmd           首次运行：注册计划任务 + 创建桌面快捷方式
+setup.ps1            初始化脚本
+README.txt           说明
 ```
 
 ## 使用
 
-1. 双击 `创建桌面快捷方式.cmd`，桌面出现「Petit Planet FPS」；
-2. 双击桌面图标启动：`wscript -> launch.vbs -> 计划任务 -> PetitPlanetFPS.exe`；
+1. 双击 `初始化.cmd`（一次提权）：注册计划任务 + 创建桌面快捷方式；
+2. 以后双击桌面「Petit Planet FPS」启动：`schtasks -> 计划任务 -> PetitPlanetFPS.exe`；
 3. 工具自动拉起游戏，拖滑条改帧率上限；默认收在托盘，游戏退出自动退出。
 
-首次点击会自动注册计划任务（一次提权），之后完全静默、无弹窗无黑框。
+快捷方式直接调用 `schtasks.exe`，不需要 VBS/PowerShell 常驻，也没有 SmartScreen。
 
 ## 为什么要走计划任务
 
