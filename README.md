@@ -1,39 +1,35 @@
 # Petit Planet FPS Unlocker
 
-解锁《Petit Planet（星布谷地）》PC 端的 60 帧上限：拖动滑条即可把帧率上限调到 1–360。
-
-![icon](app.ico)
+解锁《Petit Planet（星布谷地）》PC 端的 60 帧上限：拖动滑条把帧率上限调到 1–360。
 
 ## 下载
 
 到 [Releases](../../releases/latest) 下载 `PetitPlanetFPS-v1.0.0.zip`：
 
 ```
-PetitPlanetFPS.exe        主程序
-创建桌面快捷方式.cmd       在桌面生成带图标的快捷方式
-app.ico                   图标
+PetitPlanetFPS.exe        主程序（自签名，本机有效）
+创建桌面快捷方式.cmd       生成桌面快捷方式
+create-shortcut.ps1       快捷方式脚本
+launch.vbs                静默启动器（走计划任务，无 SmartScreen / 无黑框）
+install-task.ps1          首次自动注册计划任务
 README.txt                说明
 ```
 
 ## 使用
 
 1. 双击 `创建桌面快捷方式.cmd`，桌面出现「Petit Planet FPS」；
-2. 双击快捷方式启动（游戏本体是管理员进程，工具需要管理员权限）；
-3. 工具自动拉起游戏并接管，拖滑条即可改帧率上限；
-4. 默认收在托盘，双击托盘图标展开；游戏退出时工具自动退出。
+2. 双击桌面图标启动：`wscript -> launch.vbs -> 计划任务 -> PetitPlanetFPS.exe`；
+3. 工具自动拉起游戏，拖滑条改帧率上限；默认收在托盘，游戏退出自动退出。
 
-> 首次运行如果遇到「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」。
+首次点击会自动注册计划任务（一次提权），之后完全静默、无弹窗无黑框。
 
-## 功能
+## 为什么要走计划任务
 
-| 功能 | 说明 |
-|---|---|
-| 滑条 / 数字框 | 1–360，实时写入 |
-| 启动游戏 | 由工具拉起游戏（反作弊会拦外部句柄） |
-| 启动时自动运行游戏 | 可勾选 |
-| 最小化 / 关闭到托盘 | 默认开启，继续锁帧 |
-| 游戏退出自动退出 | 默认开启 |
-| 检查更新 | 启动时自动查 GitHub Releases；`选项 → 检查更新` 手动查 |
+`PetitPlanet.exe` 自身清单是 `requireAdministrator`，工具必须同级权限才能读写它的内存。未签名/低声誉的 exe 直接从资源管理器启动会被 SmartScreen 拦截。通过计划任务以最高权限启动，既不需要每次提权，也不经过 Shell，所以没有 SmartScreen，也没有控制台窗口闪一下就消失的问题。
+
+## 签名说明
+
+exe 用自签名证书 `CN=VanDark2001` 签过，证书已装进**本机**的受信任根与受信任发布者，因此本机签名有效。分发到别人机器上时对方没有该证书，会显示未知发布者——这是自签名的固有限制，要跨机器信任必须用正规 OV/EV 代码签名证书。
 
 ## 原理
 
@@ -49,11 +45,9 @@ UnityPlayer.dll + 0x01E01E60   →   Application.targetFrameRate (int32)
 | 大小 | 33,199,904 字节 |
 | Unity | 2022.3.43f1 |
 
-游戏更新后偏移可能失效，工具会校验（PE 可写段 + 当前值合理）并拒绝写入，重新校准后改 `PetitPlanetFpsUnlocker.ini` 的 `offset=`。
-
 ## 编译
 
-装 .NET Framework 4.x 后双击 `build.cmd`（调用系统自带 `csc.exe`）。
+装 .NET Framework 4.x 后双击 `build.cmd`。
 
 ## 风险
 
