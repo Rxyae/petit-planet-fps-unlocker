@@ -811,7 +811,6 @@ namespace PetitPlanetFps
 
     static class Program
     {
-        [STAThread]
         static bool IsAdmin()
         {
             System.Security.Principal.WindowsIdentity id = System.Security.Principal.WindowsIdentity.GetCurrent();
@@ -819,6 +818,7 @@ namespace PetitPlanetFps
             return p.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
         }
 
+        [STAThread]
         static void Main(string[] args)
         {
             if (!IsAdmin())
