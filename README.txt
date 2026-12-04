@@ -1,4 +1,4 @@
-Petit Planet FPS Unlocker v1.0.0
+﻿Petit Planet FPS Unlocker v1.0.0
 ================================
 
 【文件】
