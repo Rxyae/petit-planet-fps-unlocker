@@ -1,2 +1,7 @@
 @echo off
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0创建快捷方式.ps1"
+setlocal
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0create-shortcut.ps1"
+if errorlevel 1 (
+  echo Failed to create shortcut.
+  pause
+)
