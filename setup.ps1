@@ -29,7 +29,9 @@ $sc = $ws.CreateShortcut($lnk)
 $sc.TargetPath = Join-Path $env:WINDIR 'System32\schtasks.exe'
 $sc.Arguments = '/run /tn "' + $TaskName + '"'
 $sc.WorkingDirectory = $dir
-$sc.IconLocation = $exe + ',0'
+$icoPath = Join-Path $dir 'icon.ico'
+if (Test-Path -LiteralPath $icoPath) { $sc.IconLocation = $icoPath + ',0' }
+else { $sc.IconLocation = $exe + ',0' }
 $sc.WindowStyle = 7
 $sc.Description = 'Petit Planet FPS Unlocker'
 $sc.Save()

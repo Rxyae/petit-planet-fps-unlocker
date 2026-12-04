@@ -5,6 +5,7 @@
   PetitPlanetFPS.exe   主程序（已自签名，本机签名有效）
   初始化.cmd           首次运行：注册计划任务 + 创建桌面快捷方式
   setup.ps1            初始化脚本（被 初始化.cmd 调用）
+  icon.ico             桌面快捷方式图标
   README.txt           本说明
 
 【用法（只需初始化一次）】
