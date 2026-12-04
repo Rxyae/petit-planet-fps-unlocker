@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -565,8 +566,7 @@ namespace PetitPlanetFps
 
             if (!File.Exists(cfg.GamePath))
             {
-                lblStatus.Text = "找不到游戏：" + cfg.GamePath;
-                lblStatus.ForeColor = Color.Firebrick;
+                ScanForGameThenStart(userAction);
                 return;
             }
 
@@ -583,6 +583,38 @@ namespace PetitPlanetFps
             waitingModule = true;
             lblStatus.Text = "正在启动游戏...";
             lblStatus.ForeColor = Color.DarkOrange;
+        }
+
+        bool scanning = false;
+
+        void ScanForGameThenStart(bool userAction)
+        {
+            if (scanning) return;
+            scanning = true;
+            lblStatus.Text = "已保存的路径下找不到游戏，正在扫描磁盘...";
+            lblStatus.ForeColor = Color.DarkOrange;
+            ThreadPool.QueueUserWorkItem(delegate
+            {
+                string found = null;
+                try { found = GameFinder.Find(); } catch { }
+                try
+                {
+                    this.BeginInvoke((MethodInvoker)delegate
+                    {
+                        scanning = false;
+                        if (found == null || !File.Exists(found))
+                        {
+                            lblStatus.Text = "找不到游戏，请在 选项 → 设置 中指定路径";
+                            lblStatus.ForeColor = Color.Firebrick;
+                            return;
+                        }
+                        cfg.GamePath = found;
+                        cfg.Save();
+                        StartOrAttach(userAction);
+                    });
+                }
+                catch { }
+            });
         }
 
         void OnTick()
@@ -659,6 +691,66 @@ namespace PetitPlanetFps
         }
     }
 
+    static class GameFinder
+    {
+        const string ExeName = "PetitPlanet.exe";
+        const int MaxDepth = 5;
+
+        static readonly string[] SkipDirs = {
+            "windows", "$recycle.bin", "system volume information", "programdata",
+            "recovery", "config.msi", "msocache", "perflogs", "$windows.~bt",
+            "$windows.~ws", "$winreagent", "windowsapps", "appdata", "node_modules",
+            ".git", "winsxs", "onedrivetemp"
+        };
+
+        // Breadth-first search of every fixed/removable drive, shallow folders first,
+        // so typical installs (e.g. D:\PetitPlanet Game\PetitPlanet.exe) are found quickly.
+        public static string Find()
+        {
+            Queue<KeyValuePair<string, int>> q = new Queue<KeyValuePair<string, int>>();
+            foreach (DriveInfo d in DriveInfo.GetDrives())
+            {
+                try
+                {
+                    if ((d.DriveType == DriveType.Fixed || d.DriveType == DriveType.Removable) && d.IsReady)
+                        q.Enqueue(new KeyValuePair<string, int>(d.RootDirectory.FullName, 0));
+                }
+                catch { }
+            }
+
+            while (q.Count > 0)
+            {
+                KeyValuePair<string, int> item = q.Dequeue();
+                string dir = item.Key;
+                try
+                {
+                    string candidate = Path.Combine(dir, ExeName);
+                    if (File.Exists(candidate)) return candidate;
+                }
+                catch { }
+
+                if (item.Value >= MaxDepth) continue;
+
+                string[] subs;
+                try { subs = Directory.GetDirectories(dir); }
+                catch { continue; }
+
+                foreach (string s in subs)
+                {
+                    string name = Path.GetFileName(s).ToLowerInvariant();
+                    if (Array.IndexOf(SkipDirs, name) >= 0) continue;
+                    try
+                    {
+                        if ((File.GetAttributes(s) & FileAttributes.ReparsePoint) != 0) continue;
+                    }
+                    catch { continue; }
+                    q.Enqueue(new KeyValuePair<string, int>(s, item.Value + 1));
+                }
+            }
+            return null;
+        }
+    }
+
     class SettingsForm : Form
     {
         Settings cfg;
@@ -693,9 +785,17 @@ namespace PetitPlanetFps
             btnBrowse.SetBounds(346, 11, 42, 26);
             btnBrowse.Click += delegate
             {
-                OpenFileDialog d = new OpenFileDialog();
-                d.Filter = "PetitPlanet.exe|PetitPlanet.exe|*.exe|*.*";
-                if (d.ShowDialog(this) == DialogResult.OK) txtPath.Text = d.FileName;
+                using (OpenFileDialog d = new OpenFileDialog())
+                {
+                    d.Filter = "PetitPlanet.exe|PetitPlanet.exe|All programs (*.exe)|*.exe";
+                    try
+                    {
+                        string dir = Path.GetDirectoryName(txtPath.Text.Trim());
+                        if (!string.IsNullOrEmpty(dir) && Directory.Exists(dir)) d.InitialDirectory = dir;
+                    }
+                    catch { }
+                    if (d.ShowDialog(this) == DialogResult.OK) txtPath.Text = d.FileName;
+                }
             };
 
             chkAutoStartGame = new CheckBox();
