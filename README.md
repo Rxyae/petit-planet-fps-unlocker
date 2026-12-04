@@ -2,9 +2,11 @@
 
 解锁《Petit Planet（星布谷地）》PC 端的 60 帧上限：拖动滑条把帧率上限调到 1–360。
 
+当前版本：**v1.0.1**（修复更新检查的 TLS/错误提示）
+
 ## 下载
 
-到 [Releases](../../releases/latest) 下载 `PetitPlanetFPS-v1.0.0.zip`：
+到 [Releases](../../releases/latest) 下载 `PetitPlanetFPS-v1.0.1.zip`：
 
 ```
 PetitPlanetFPS.exe   主程序（自签名，本机有效）

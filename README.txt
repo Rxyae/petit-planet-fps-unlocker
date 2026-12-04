@@ -1,4 +1,4 @@
-Petit Planet FPS Unlocker v1.0.0
+﻿Petit Planet FPS Unlocker v1.0.1
 ================================
 
 【文件】
@@ -34,6 +34,7 @@ Petit Planet FPS Unlocker v1.0.0
   - 滑条调整帧率上限（1-360），实时生效
   - 自动启动游戏、托盘运行、游戏退出自动退出
   - 启动时自动检查 GitHub 更新；选项菜单里可手动检查
+    （需要能访问 api.github.com；失败时会提示具体错误）
 
 【签名说明】
   exe 使用自签名证书 CN=VanDark2001，证书已装进本机
