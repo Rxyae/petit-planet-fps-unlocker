@@ -294,11 +294,11 @@ namespace PetitPlanetFps
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             MenuStrip menu = new MenuStrip();
-            ToolStripMenuItem opt = new ToolStripMenuItem("选项");
-            ToolStripMenuItem miSettings = new ToolStripMenuItem("设置...");
-            ToolStripMenuItem miUpdate = new ToolStripMenuItem("检查更新");
-            ToolStripMenuItem miAbout = new ToolStripMenuItem("关于");
-            ToolStripMenuItem miExit = new ToolStripMenuItem("退出");
+            ToolStripMenuItem opt = new ToolStripMenuItem("Options");
+            ToolStripMenuItem miSettings = new ToolStripMenuItem("Settings...");
+            ToolStripMenuItem miUpdate = new ToolStripMenuItem("Check for Updates");
+            ToolStripMenuItem miAbout = new ToolStripMenuItem("About");
+            ToolStripMenuItem miExit = new ToolStripMenuItem("Exit");
             miSettings.Click += delegate { OpenSettings(); };
             miUpdate.Click += delegate { CheckUpdate(true); };
             miAbout.Click += delegate { using (AboutForm f = new AboutForm(cfg.Offset)) f.ShowDialog(this); };
@@ -363,14 +363,14 @@ namespace PetitPlanetFps
             rowBottom.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38f));
 
             chkAutoStart = new CheckBox();
-            chkAutoStart.Text = "启动时自动运行游戏";
+            chkAutoStart.Text = "Launch game on startup";
             chkAutoStart.Checked = cfg.AutoStartGame;
             chkAutoStart.AutoSize = true;
             chkAutoStart.Anchor = AnchorStyles.Left;
             chkAutoStart.Margin = new Padding(0, 5, 0, 0);
 
             btnStart = new Button();
-            btnStart.Text = "启动游戏";
+            btnStart.Text = "Start Game";
             btnStart.Dock = DockStyle.Fill;
             btnStart.Margin = new Padding(6, 3, 0, 3);
             btnStart.Click += delegate { StartOrAttach(true); };
@@ -383,7 +383,7 @@ namespace PetitPlanetFps
             lblStatus.TextAlign = ContentAlignment.MiddleLeft;
             lblStatus.AutoEllipsis = true;
             lblStatus.ForeColor = Color.DimGray;
-            lblStatus.Text = "就绪";
+            lblStatus.Text = "Ready";
             lblStatus.Margin = new Padding(0);
 
             root.Controls.Add(rowFps, 0, 0);
@@ -409,8 +409,8 @@ namespace PetitPlanetFps
             tray.Text = "Petit Planet FPS Unlocker";
             try { tray.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { tray.Icon = SystemIcons.Application; }
             ContextMenuStrip trayMenu = new ContextMenuStrip();
-            trayMenu.Items.Add("显示主界面", null, delegate { RestoreFromTray(); });
-            trayMenu.Items.Add("退出", null, delegate { reallyExit = true; Close(); });
+            trayMenu.Items.Add("Show Window", null, delegate { RestoreFromTray(); });
+            trayMenu.Items.Add("Exit", null, delegate { reallyExit = true; Close(); });
             tray.ContextMenuStrip = trayMenu;
             tray.DoubleClick += delegate { RestoreFromTray(); };
 
@@ -475,25 +475,25 @@ namespace PetitPlanetFps
                 {
                     if (tag == null)
                     {
-                        if (interactive) MessageBox.Show(this, "检查更新失败（网络或仓库不可达）。\r\n\r\n仓库地址：" + RepoUrl, "检查更新");
+                        if (interactive) MessageBox.Show(this, "Update check failed (network or repository unreachable).\r\n\r\nRepository: " + RepoUrl, "Check for Updates");
                         return;
                     }
                     string latest = tag.TrimStart('v', 'V');
                     newTag = tag; newUrl = url;
                     if (string.Compare(latest, AppVersion, StringComparison.OrdinalIgnoreCase) > 0)
                     {
-                        lblStatus.Text = "发现新版本 " + tag + "，可从 GitHub 下载";
+                        lblStatus.Text = "New version " + tag + " available on GitHub";
                         lblStatus.ForeColor = Color.RoyalBlue;
                         if (interactive)
                         {
-                            if (MessageBox.Show(this, "发现新版本 " + tag + "\r\n当前版本 v" + AppVersion + "\r\n\r\n是否打开下载页面？",
-                                    "检查更新", MessageBoxButtons.YesNo) == DialogResult.Yes && url != null)
+                            if (MessageBox.Show(this, "New version available: " + tag + "\r\nCurrent version: v" + AppVersion + "\r\n\r\nOpen the download page?",
+                                    "Check for Updates", MessageBoxButtons.YesNo) == DialogResult.Yes && url != null)
                                 Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
                         }
                     }
                     else if (interactive)
                     {
-                        MessageBox.Show(this, "已是最新版本 v" + AppVersion + "。", "检查更新");
+                        MessageBox.Show(this, "You have the latest version (v" + AppVersion + ").", "Check for Updates");
                     }
                 });
             });
@@ -501,7 +501,7 @@ namespace PetitPlanetFps
         void OnTargetChanged(int fps)
         {
             cfg.Target = fps;
-            lblStatus.Text = "目标 " + fps + " FPS";
+            lblStatus.Text = "Target: " + fps + " FPS";
             lblStatus.ForeColor = Color.DimGray;
             Apply(fps);
         }
@@ -531,7 +531,7 @@ namespace PetitPlanetFps
                     inputFPS.Value = cfg.Target;
                     tbFPS.Value = cfg.Target;
                     chkAutoStart.Checked = cfg.AutoStartGame;
-                    lblStatus.Text = "设置已保存";
+                    lblStatus.Text = "Settings saved";
                     lblStatus.ForeColor = Color.DimGray;
                 }
             }
@@ -541,7 +541,7 @@ namespace PetitPlanetFps
         {
             if (hProcess != IntPtr.Zero)
             {
-                if (userAction) lblStatus.Text = "已经在接管中";
+                if (userAction) lblStatus.Text = "Already attached";
                 return;
             }
 
@@ -552,14 +552,14 @@ namespace PetitPlanetFps
                 IntPtr h = Native.Open(ps[0].Id, out err);
                 if (h == IntPtr.Zero)
                 {
-                    lblStatus.Text = "无法接管已运行的游戏，请退出后重开本工具";
+                    lblStatus.Text = "Can't attach to running game. Close it and restart this tool.";
                     lblStatus.ForeColor = Color.Firebrick;
                     return;
                 }
                 hProcess = h;
                 pid = ps[0].Id;
                 waitingModule = true;
-                lblStatus.Text = "已接管进程，等待 UnityPlayer.dll ...";
+                lblStatus.Text = "Attached, waiting for UnityPlayer.dll ...";
                 lblStatus.ForeColor = Color.DarkOrange;
                 return;
             }
@@ -574,14 +574,14 @@ namespace PetitPlanetFps
             IntPtr hp = Native.StartGame(cfg.GamePath, out p, out e);
             if (hp == IntPtr.Zero)
             {
-                lblStatus.Text = "启动失败，错误 " + e;
+                lblStatus.Text = "Launch failed, error " + e;
                 lblStatus.ForeColor = Color.Firebrick;
                 return;
             }
             hProcess = hp;
             pid = p;
             waitingModule = true;
-            lblStatus.Text = "正在启动游戏...";
+            lblStatus.Text = "Starting game...";
             lblStatus.ForeColor = Color.DarkOrange;
         }
 
@@ -591,7 +591,7 @@ namespace PetitPlanetFps
         {
             if (scanning) return;
             scanning = true;
-            lblStatus.Text = "已保存的路径下找不到游戏，正在扫描磁盘...";
+            lblStatus.Text = "Game not at saved path. Scanning drives...";
             lblStatus.ForeColor = Color.DarkOrange;
             ThreadPool.QueueUserWorkItem(delegate
             {
@@ -604,7 +604,7 @@ namespace PetitPlanetFps
                         scanning = false;
                         if (found == null || !File.Exists(found))
                         {
-                            lblStatus.Text = "找不到游戏，请在 选项 → 设置 中指定路径";
+                            lblStatus.Text = "Game not found. Set it in Options > Settings.";
                             lblStatus.ForeColor = Color.Firebrick;
                             return;
                         }
@@ -628,7 +628,7 @@ namespace PetitPlanetFps
                 hProcess = IntPtr.Zero;
                 waitingModule = false;
                 modBase = 0;
-                lblStatus.Text = "游戏已退出";
+                lblStatus.Text = "Game exited";
                 lblStatus.ForeColor = Color.DimGray;
                 if (cfg.ExitWithGame)
                 {
@@ -667,7 +667,7 @@ namespace PetitPlanetFps
             if (hProcess == IntPtr.Zero || modBase == 0) return;
             if (!OffsetOk())
             {
-                lblStatus.Text = "偏移失效，请用 pp-fps-mem.cmd 重新校准";
+                lblStatus.Text = "Offset invalid (game updated?). Recalibration needed.";
                 lblStatus.ForeColor = Color.Firebrick;
                 return;
             }
@@ -676,17 +676,17 @@ namespace PetitPlanetFps
             int cur = Native.ReadInt(hProcess, addr, out err);
             if (cur == int.MinValue || cur < -1 || cur > 1000)
             {
-                lblStatus.Text = "读取异常，偏移可能已失效";
+                lblStatus.Text = "Unexpected value read; offset may be outdated";
                 lblStatus.ForeColor = Color.Firebrick;
                 return;
             }
             if (cur != fps && !Native.WriteInt(hProcess, addr, fps, out err))
             {
-                lblStatus.Text = "写入失败，错误 " + err;
+                lblStatus.Text = "Write failed, error " + err;
                 lblStatus.ForeColor = Color.Firebrick;
                 return;
             }
-            lblStatus.Text = string.Format("已解锁 {0} FPS（游戏内当前 {1}）", fps, cur == fps ? fps : cur);
+            lblStatus.Text = string.Format("Unlocked {0} FPS (in-game: {1})", fps, cur == fps ? fps : cur);
             lblStatus.ForeColor = Color.SeaGreen;
         }
     }
@@ -763,7 +763,7 @@ namespace PetitPlanetFps
         public SettingsForm(Settings settings)
         {
             cfg = settings;
-            Text = "设置";
+            Text = "Settings";
             ClientSize = new Size(400, 216);
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -773,7 +773,7 @@ namespace PetitPlanetFps
             Font = new Font("Microsoft YaHei UI", 9f);
 
             Label lblPath = new Label();
-            lblPath.Text = "游戏路径:";
+            lblPath.Text = "Game path:";
             lblPath.SetBounds(12, 15, 80, 20);
 
             txtPath = new TextBox();
@@ -799,33 +799,33 @@ namespace PetitPlanetFps
             };
 
             chkAutoStartGame = new CheckBox();
-            chkAutoStartGame.Text = "启动本工具时自动运行游戏";
+            chkAutoStartGame.Text = "Launch game when this tool starts";
             chkAutoStartGame.Checked = cfg.AutoStartGame;
             chkAutoStartGame.SetBounds(12, 56, 340, 22);
 
             chkStartMin = new CheckBox();
-            chkStartMin.Text = "启动后最小化到托盘（不显示主窗口）";
+            chkStartMin.Text = "Start minimized to tray (hide window)";
             chkStartMin.Checked = cfg.StartMinimized;
             chkStartMin.SetBounds(12, 82, 360, 22);
 
             chkTray = new CheckBox();
-            chkTray.Text = "点关闭/最小化时收进托盘，继续锁帧";
+            chkTray.Text = "Close/minimize to tray (keep FPS unlocked)";
             chkTray.Checked = cfg.MinimizeToTray;
             chkTray.SetBounds(12, 108, 360, 22);
 
             chkExitWithGame = new CheckBox();
-            chkExitWithGame.Text = "游戏退出时自动退出本工具";
+            chkExitWithGame.Text = "Exit this tool when the game exits";
             chkExitWithGame.Checked = cfg.ExitWithGame;
             chkExitWithGame.SetBounds(12, 134, 340, 22);
 
             Button ok = new Button();
-            ok.Text = "确定";
+            ok.Text = "OK";
             ok.SetBounds(204, 170, 84, 28);
             ok.DialogResult = DialogResult.OK;
             ok.Click += delegate { SaveToCfg(); };
 
             Button cancel = new Button();
-            cancel.Text = "取消";
+            cancel.Text = "Cancel";
             cancel.SetBounds(300, 170, 84, 28);
             cancel.DialogResult = DialogResult.Cancel;
 
@@ -857,7 +857,7 @@ namespace PetitPlanetFps
     {
         public AboutForm(long offset)
         {
-            Text = "关于";
+            Text = "About";
             ClientSize = new Size(360, 220);
             StartPosition = FormStartPosition.CenterParent;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -872,8 +872,8 @@ namespace PetitPlanetFps
             title.SetBounds(16, 14, 320, 26);
 
             Label info = new Label();
-            info.Text = "偏移: UnityPlayer.dll + 0x" + offset.ToString("X8") + "\r\n" +
-                        "适用: Unity 2022.3.43 / 客户端 1.0.0\r\n版本: v" + MainForm.AppVersion;
+            info.Text = "Offset: UnityPlayer.dll + 0x" + offset.ToString("X8") + "\r\n" +
+                        "For: Unity 2022.3.43 / client 1.0.0\r\nVersion: v" + MainForm.AppVersion;
             info.SetBounds(16, 48, 330, 40);
 
             Label linkLabel = new Label();
@@ -890,12 +890,12 @@ namespace PetitPlanetFps
             };
 
             Label warn = new Label();
-            warn.Text = "修改进程内存违反 ToS，存在封号风险。";
+            warn.Text = "Editing game memory violates ToS. Ban risk.";
             warn.ForeColor = Color.Firebrick;
             warn.SetBounds(16, 130, 330, 20);
 
             Button ok = new Button();
-            ok.Text = "确定";
+            ok.Text = "OK";
             ok.SetBounds(254, 176, 90, 28);
             ok.DialogResult = DialogResult.OK;
 
@@ -923,8 +923,8 @@ namespace PetitPlanetFps
         {
             if (!IsAdmin())
             {
-                // 优先用计划任务提权：任务计划程序直接 CreateProcess，
-                // 不经过资源管理器/Shell，不会触发 SmartScreen。
+                // Prefer elevating via scheduled task: Task Scheduler calls CreateProcess directly,
+                // bypassing Explorer/Shell, so SmartScreen is not triggered.
                 string taskName = "PetitPlanetFPSUnlocker";
                 bool hasTask = false;
                 try
@@ -955,7 +955,7 @@ namespace PetitPlanetFps
                     return;
                 }
 
-                // 没有任务时退回 runas（可能触发 SmartScreen，建议先运行 免UAC启动.cmd 安装任务）
+                // No task: fall back to runas (may trigger SmartScreen)
                 try
                 {
                     ProcessStartInfo psi = new ProcessStartInfo(Application.ExecutablePath);
@@ -972,7 +972,7 @@ namespace PetitPlanetFps
                 }
                 catch
                 {
-                    MessageBox.Show("需要管理员权限。请先运行一次「免UAC启动.cmd」安装计划任务。");
+                    MessageBox.Show("Administrator rights are required. Right-click the exe and choose Run as administrator.");
                 }
                 return;
             }
