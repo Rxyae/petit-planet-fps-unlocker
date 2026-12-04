@@ -2,7 +2,7 @@
 setlocal
 set "EXE=%~dp0PetitPlanetFPS.exe"
 set "DIR=%~dp0"
-set "ICO=%~dp0app.ico"
+set "ICO=%~dp0PetitPlanetFPS.exe"
 if not exist "%EXE%" (
   echo PetitPlanetFPS.exe not found next to this script.
   pause
