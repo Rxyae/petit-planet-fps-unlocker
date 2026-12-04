@@ -2,11 +2,11 @@
 
 Unlocks the 60 FPS cap in the PC version of *Petit Planet* (星布谷地): drag the slider to set the frame rate cap anywhere from 1 to 360.
 
-Current version: **v1.0.1** (fixes TLS/error messages in the update check)
+Current version: **v1.1.0** (English UI, automatic game detection, bug fixes; fork of [VanDark2001/petit-planet-fps-unlocker](https://github.com/VanDark2001/petit-planet-fps-unlocker))
 
 ## Download
 
-Download `PetitPlanetFPS-v1.0.1.zip` from [Releases](../../releases/latest):
+Download `PetitPlanetFPS-v1.1.0.zip` from [Releases](../../releases/latest):
 
 ```
 PetitPlanetFPS.exe   Main program (self-signed, valid only on the signing machine)
@@ -29,7 +29,7 @@ The shortcut calls `schtasks.exe` directly, so there's no resident VBS/PowerShel
 
 ## Signing
 
-The exe is signed with the self-signed certificate `CN=VanDark2001`, which is installed in the Trusted Root and Trusted Publisher stores on **the author's own machine**, so the signature is only valid there. On other machines the certificate isn't present and the exe shows as an unknown publisher. This is an inherent limitation of self-signing; trust across machines requires a proper OV/EV code signing certificate.
+The exe is signed with the self-signed certificate `CN=VanDark2001`, which is installed in the Trusted Root and Trusted Publisher stores on **the author's own machine**, so the signature is only valid there. On other machines the certificate isn't present and the exe shows as an unknown publisher. This is an inherent limitation of self-signing; trust across machines requires a proper OV/EV code signing certificate. Releases from this fork are unsigned; check the SHA256 published with each release.
 
 ## How it works
 

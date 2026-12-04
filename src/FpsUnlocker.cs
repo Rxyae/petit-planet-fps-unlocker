@@ -253,9 +253,9 @@ namespace PetitPlanetFps
     class MainForm : Form
     {
         const int STILL_ACTIVE = 259;
-        public const string AppVersion = "1.0.0";
-        public const string RepoUrl = "https://github.com/VanDark2001/petit-planet-fps-unlocker";
-        const string LatestApi = "https://api.github.com/repos/VanDark2001/petit-planet-fps-unlocker/releases/latest";
+        public const string AppVersion = "1.1.0";
+        public const string RepoUrl = "https://github.com/Rxyae/petit-planet-fps-unlocker";
+        const string LatestApi = "https://api.github.com/repos/Rxyae/petit-planet-fps-unlocker/releases/latest";
 
         Settings cfg;
         NumericUpDown inputFPS;
